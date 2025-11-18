@@ -2,12 +2,12 @@ import { plantData } from "../../data/PlantData";
 import Image from "next/image";
 import Link from "next/link";
 
-export default function DetailsPlant({
+export default async function DetailsPlant({
   params,
 }: {
   params: { id: string };
 }) {
-  const { id } = params;
+  const { id } = await params;
   const plant = plantData.plants.find((item) => item.id === id);
    const tasks = plantData.tasks.filter((task) => task.plantId === id);
 
@@ -23,7 +23,7 @@ export default function DetailsPlant({
         <div className="flex items-center gap-4 mt-4">
           <div className="p-3 bg-green-400 rounded w-12 h-12 flex items-center justify-center">
             <Image
-              src={plant?.imageUrl ?? "/leaf-outline.svg"}
+              src={"/leaf-outline.svg"}
               alt={plant?.name ?? "Plant"}
               width={20}
               height={20}
@@ -51,7 +51,7 @@ export default function DetailsPlant({
       <div className="flex flex-col gap-20">
       <div className="">
         <Image
-           src={plant?.imageUrl ?? "/Snake Plant.webp"}
+           src={"/Snake Plant.webp"}
           alt={plant?.name ?? "Plant"}
           width={400}
           height={400}
@@ -69,7 +69,7 @@ export default function DetailsPlant({
        <div className="flex flex-col gap-20">
         <div className="border rounded p-4 shadow-sm">
           <h3 className="font-semibold mb-2">Plant Information</h3>
-          <ul className="text-sm space-y-1">
+          <ul className="text-sm space-y-1 justify-between gap-4">
             <li className="border rounded border-black p-4">
               <strong>Age:</strong> {plant?.acquiredDate}
             </li>
@@ -89,7 +89,7 @@ export default function DetailsPlant({
       
       <div className="border rounded p-4 shadow-sm">
         <div className="flex items-center gap-2 mb-2">
-          <Image  src={plant?.imageUrl ?? "/calendar-outline.svg"}
+          <Image  src={"/calendar-outline.svg"}
           alt={plant?.name ?? "Plant"}
           width={20}
           height={20}
@@ -105,7 +105,7 @@ export default function DetailsPlant({
           {tasks.map((task, index) => (
             <div
               key={task.id}
-              className={`flex justify-between px-4 py-2 ${
+              className={`flex justify-between px-4 py-2 gap-10 ${
                 index !== tasks.length - 1 ? "border-b" : ""
               }`}
             >
